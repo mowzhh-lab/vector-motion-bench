@@ -1,0 +1,68 @@
+{
+  "benchmark_version": "0.1.0",
+  "suite": "procedural-physics-and-orbital-trajectories",
+  "tasks": [
+    {
+      "id": "vmb-001-three-body-kepler-orbit",
+      "title": "Deterministic Co-Planar Three-Body Orbital Trajectory Synthesis",
+      "difficulty": "hard",
+      "domain": "orbital-mechanics",
+      "viewport": {
+        "width": 800,
+        "height": 600,
+        "viewBox": "0 0 800 600"
+      },
+      "duration_seconds": 12.0,
+      "fps": 60,
+      "specification": {
+        "prompt": "Synthesize a self-contained SVG/HTML procedural animation illustrating a resonant 1:2:4 Laplace orbital system around a central star at (400, 300). Include elliptical eccentricity paths, synchronized phase markers, and continuous tangent velocity vectors that remain strictly inside the 800x600 viewBox across all frames.",
+        "required_elements": ["svg", "circle", "ellipse", "path"],
+        "timeline_constraints": {
+          "monotonic_key_times": true,
+          "loop_continuity_epsilon": 0.001,
+          "min_bodies": 3
+        },
+        "geometric_invariants": {
+          "no_viewbox_overflow": true,
+          "min_body_separation_px": 14,
+          "energy_drift_tolerance": 0.01
+        }
+      },
+      "verification": {
+        "harness": "harness/verify_frames.js",
+        "pass_threshold": 1.0
+      }
+    },
+    {
+      "id": "vmb-002-coupled-double-pendulum-phase",
+      "title": "Coupled Double Pendulum with Real-Time Phase-Space Trace",
+      "difficulty": "hard",
+      "domain": "classical-mechanics",
+      "viewport": {
+        "width": 960,
+        "height": 540,
+        "viewBox": "0 0 960 540"
+      },
+      "duration_seconds": 10.0,
+      "fps": 60,
+      "specification": {
+        "prompt": "Generate a deterministic dual-panel SVG/Canvas animation. Left panel (0..480) renders a fixed-timestep RK4 double pendulum with rigid rods, pivot anchor, and decaying motion trail. Right panel (480..960) plots the synchronized (theta1, theta2) phase-space trajectory in real time without clipping outside either panel.",
+        "required_elements": ["svg", "line", "circle", "path"],
+        "timeline_constraints": {
+          "monotonic_key_times": true,
+          "integrator": "RK4",
+          "fixed_dt_ms": 16.6667
+        },
+        "geometric_invariants": {
+          "no_viewbox_overflow": true,
+          "rod_length_invariance_epsilon": 0.0005,
+          "panel_isolation": true
+        }
+      },
+      "verification": {
+        "harness": "harness/verify_frames.js",
+        "pass_threshold": 1.0
+      }
+    }
+  ]
+}
